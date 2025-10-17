@@ -1,15 +1,54 @@
 {
   "event": {
     "type": "mouse_click",
-    "timestamp": 1760710598.878934,
-    "element_id": 2077629764944,
+    "timestamp": 1760711383.8053706,
+    "element_id": 1896579233424,
     "ui": {
       "control": {
-        "type": "ImageControl",
-        "editable": false
+        "type": "EditControl",
+        "name": "Email",
+        "automation_id": "email",
+        "class_name": "",
+        "process_id": 3088,
+        "editable": true,
+        "readonly": false,
+        "enabled": true,
+        "focused": true,
+        "editable_reason": "value_pattern_writable_focus",
+        "element_type": "text"
       },
       "position": {
-        "click": "(2036, 122)"
+        "click": "(408, 627)",
+        "viewport": {
+          "left": 418,
+          "top": 366,
+          "width": 334,
+          "height": 36
+        },
+        "bounding_box": {
+          "left": 418,
+          "top": 366,
+          "width": 334,
+          "height": 36
+        }
+      },
+      "nearby_controls": [
+        {
+          "relation": "parent",
+          "type": "GroupControl",
+          "name": "",
+          "automation_id": "",
+          "class_name": "",
+          "process_id": 3088
+        }
+      ],
+      "focused_control": {
+        "type": "EditControl",
+        "name": "Email",
+        "automation_id": "email",
+        "class_name": "",
+        "process_id": 3088,
+        "editable": true
       }
     }
   },
@@ -18,14 +57,16 @@
   },
   "metadata": {
     "session": {
-      "id": "5a45f97b-ef9c-48ec-8c04-9b07f2d90546",
-      "start_time": 1760709683.6700974,
-      "uptime_seconds": 903.53
+      "id": "4f58d07c-6d37-46dc-a424-fab7bb05b6bc",
+      "start_time": 1760711378.4064753,
+      "uptime_seconds": 5.4
     },
     "system": {
-      "os": "Windows 10.0.26100",
-      "python": "3.11.7",
-      "dpi_scale": 1.25
+      "application": "electron.exe v38.2.2.0"
+    },
+    "performance": {
+      "extraction_time_ms": 34.864,
+      "extraction_strategy": "UIAutomation"
     }
   }
 }

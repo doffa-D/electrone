@@ -9,7 +9,7 @@ const DEFAULT_CONFIG = {
       margin: 10,
       cornerZone: 50,
     },
-    tailHeight: 12,
+    tailHeight: 0,
     hysteresisBuffer: 50,
     screenZoneThreshold: 0.4,
     minTailPosition: 24,

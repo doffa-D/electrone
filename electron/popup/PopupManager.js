@@ -208,6 +208,42 @@ export class PopupManager {
         );
         
         console.log(`[PopupManager] Distance between bubble and popup centers: ${distance.toFixed(2)}px`);
+        
+        // Calculate accurate edge-to-edge gap between popup and bubble
+        // Find the closest edges in both directions
+        const bubbleLeft = bubblePosition.x;
+        const bubbleRight = bubblePosition.x + bubbleSize;
+        const bubbleTop = bubblePosition.y;
+        const bubbleBottom = bubblePosition.y + bubbleSize;
+        
+        const popupLeft = popupBounds.x;
+        const popupRight = popupBounds.x + popupBounds.width;
+        const popupTop = popupBounds.y;
+        const popupBottom = popupBounds.y + popupBounds.height;
+        
+        // Calculate minimum distances between closest edges
+        // Horizontal gap: distance between closest vertical edges
+        const horizontalGap = Math.max(
+          bubbleLeft - popupRight,  // bubble left to popup right
+          popupLeft - bubbleRight   // popup left to bubble right
+        );
+        
+        // Vertical gap: distance between closest horizontal edges
+        const verticalGap = Math.max(
+          bubbleTop - popupBottom,  // bubble top to popup bottom
+          popupTop - bubbleBottom   // popup top to bubble bottom
+        );
+        
+        // The actual gap is the maximum of the two (if positive) or indicates overlap
+        const actualGap = Math.max(horizontalGap, verticalGap);
+        
+        console.log(`[PopupManager] === GAP ANALYSIS ===`);
+        console.log(`[PopupManager] Bubble: x=${bubblePosition.x}, y=${bubblePosition.y}, size=${bubbleSize}px`);
+        console.log(`[PopupManager] Popup: x=${popupBounds.x}, y=${popupBounds.y}, size=${popupBounds.width}x${popupBounds.height}px`);
+        console.log(`[PopupManager] Horizontal gap: ${horizontalGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Vertical gap: ${verticalGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Minimum edge-to-edge gap: ${actualGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Center-to-center distance: ${distance.toFixed(2)}px`);
       }
     } catch (error) {
       console.warn('PopupManager: Failed to set popup size:', error);
@@ -283,12 +319,6 @@ export class PopupManager {
 
     this.popupWindow.on('focus', () => {
       this.clearAutoHide();
-    });
-
-    this.popupWindow.on('blur', () => {
-      if (this.autoHideTimer === null) {
-        this.setAutoHide(10000);
-      }
     });
 
     this.popupWindow.webContents.on('did-finish-load', () => {

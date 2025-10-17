@@ -14,7 +14,7 @@ const DEFAULT_CONFIG = {
       margin: 10,
       cornerZone: 50
     },
-    tailHeight: 12,
+    tailHeight: 0,
     hysteresisBuffer: 50,
     screenZoneThreshold: 0.4,
     minTailPosition: 24
@@ -1265,6 +1265,34 @@ class PopupManager {
           Math.pow(popupCenterX - bubbleCenterX, 2) + Math.pow(popupCenterY - bubbleCenterY, 2)
         );
         console.log(`[PopupManager] Distance between bubble and popup centers: ${distance.toFixed(2)}px`);
+        const bubbleLeft = bubblePosition.x;
+        const bubbleRight = bubblePosition.x + bubbleSize;
+        const bubbleTop = bubblePosition.y;
+        const bubbleBottom = bubblePosition.y + bubbleSize;
+        const popupLeft = popupBounds.x;
+        const popupRight = popupBounds.x + popupBounds.width;
+        const popupTop = popupBounds.y;
+        const popupBottom = popupBounds.y + popupBounds.height;
+        const horizontalGap = Math.max(
+          bubbleLeft - popupRight,
+          // bubble left to popup right
+          popupLeft - bubbleRight
+          // popup left to bubble right
+        );
+        const verticalGap = Math.max(
+          bubbleTop - popupBottom,
+          // bubble top to popup bottom
+          popupTop - bubbleBottom
+          // popup top to bubble bottom
+        );
+        const actualGap = Math.max(horizontalGap, verticalGap);
+        console.log(`[PopupManager] === GAP ANALYSIS ===`);
+        console.log(`[PopupManager] Bubble: x=${bubblePosition.x}, y=${bubblePosition.y}, size=${bubbleSize}px`);
+        console.log(`[PopupManager] Popup: x=${popupBounds.x}, y=${popupBounds.y}, size=${popupBounds.width}x${popupBounds.height}px`);
+        console.log(`[PopupManager] Horizontal gap: ${horizontalGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Vertical gap: ${verticalGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Minimum edge-to-edge gap: ${actualGap.toFixed(2)}px`);
+        console.log(`[PopupManager] Center-to-center distance: ${distance.toFixed(2)}px`);
       }
     } catch (error) {
       console.warn("PopupManager: Failed to set popup size:", error);
@@ -1326,11 +1354,6 @@ class PopupManager {
     });
     this.popupWindow.on("focus", () => {
       this.clearAutoHide();
-    });
-    this.popupWindow.on("blur", () => {
-      if (this.autoHideTimer === null) {
-        this.setAutoHide(1e4);
-      }
     });
     this.popupWindow.webContents.on("did-finish-load", () => {
       console.log("[PopupManager] Event: did-finish-load. Sending popup-is-ready.");
