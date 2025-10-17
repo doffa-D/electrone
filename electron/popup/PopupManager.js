@@ -52,7 +52,7 @@ export class PopupManager {
           resizable: false,
           transparent: true,
           hasShadow: false,
-          useContentSize: false,
+          useContentSize: true,
           skipTaskbar: true,
           minimizable: false,
           maximizable: false,

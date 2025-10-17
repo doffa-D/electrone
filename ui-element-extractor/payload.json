@@ -1,62 +1,15 @@
 {
   "event": {
     "type": "mouse_click",
-    "timestamp": 1760708638.6960356,
-    "element_id": 1843913766992,
+    "timestamp": 1760710598.878934,
+    "element_id": 2077629764944,
     "ui": {
       "control": {
-        "type": "EditControl",
-        "name": "Console prompt",
-        "automation_id": "",
-        "class_name": "",
-        "process_id": 18724,
-        "editable": true,
-        "readonly": false,
-        "enabled": true,
-        "focused": true,
-        "editable_reason": "value_pattern_writable_focus",
-        "element_type": "text"
+        "type": "ImageControl",
+        "editable": false
       },
       "position": {
-        "click": "(2449, 755)",
-        "viewport": {
-          "left": 29,
-          "top": 396,
-          "width": 740,
-          "height": 26
-        },
-        "bounding_box": {
-          "left": 29,
-          "top": 396,
-          "width": 740,
-          "height": 26
-        }
-      },
-      "nearby_controls": [
-        {
-          "relation": "parent",
-          "type": "GroupControl",
-          "name": "",
-          "automation_id": "",
-          "class_name": "",
-          "process_id": 18724
-        },
-        {
-          "relation": "child",
-          "type": "GroupControl",
-          "name": "",
-          "automation_id": "",
-          "class_name": "",
-          "process_id": 18724
-        }
-      ],
-      "focused_control": {
-        "type": "EditControl",
-        "name": "Console prompt",
-        "automation_id": "",
-        "class_name": "",
-        "process_id": 18724,
-        "editable": true
+        "click": "(2036, 122)"
       }
     }
   },
@@ -65,16 +18,14 @@
   },
   "metadata": {
     "session": {
-      "id": "f2dab3f8-1747-4c6e-a506-c9d8a927235d",
-      "start_time": 1760708636.9634676,
-      "uptime_seconds": 1.73
+      "id": "5a45f97b-ef9c-48ec-8c04-9b07f2d90546",
+      "start_time": 1760709683.6700974,
+      "uptime_seconds": 903.53
     },
     "system": {
-      "application": "electron.exe v38.2.2.0"
-    },
-    "performance": {
-      "extraction_time_ms": 89.325,
-      "extraction_strategy": "UIAutomation"
+      "os": "Windows 10.0.26100",
+      "python": "3.11.7",
+      "dpi_scale": 1.25
     }
   }
 }
