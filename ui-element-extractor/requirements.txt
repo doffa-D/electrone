@@ -1,0 +1,8 @@
+# Python UI Element Extractor Dependencies
+# These will be installed automatically during app installation
+
+comtypes
+pypiwin32
+pynput
+uiautomation
+

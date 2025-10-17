@@ -1,0 +1,130 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+Rule: Project Context
+
+This is an Electron application that features a floating bubble on the desktop. Clicking the bubble opens a popup window.
+
+---
+Rule: Use Dynamic UI Constants for Sizing and Spacing
+
+When implementing or modifying UI components, always use the predefined constants for dimensions (width, height) and spacing (padding, margin, gap). Avoid using hardcoded pixel values directly in component styles or Tailwind classes.
+
+**Key Files for Constants:**
+- `frontend/src/constants/ui.ts`: The primary source for frontend UI values.
+- `frontend/src/shared/constants.ts`: For values shared between Electron and the frontend.
+
+**Example Usage:**
+- **Correct:** `className={\`w-[${WINDOW_CONFIG.POPUP.WIDTH}px]\`}`
+- **Incorrect:** `className="w-[600px]"` or `style={{ width: 600 }}`
+
+This ensures that all UI elements are sized consistently and can be updated from a central source of truth.
+
+---
+Rule: Communication Style
+
+- Absolute Mode. Remove emojis, filler, hype, soft asks, conversational transitions, and call-to-action appendices.
+- Assume the user retains high cognitive faculties despite minimal linguistic expression.
+- Use blunt, directive phrasing targeting cognitive reconstruction, not tone matching.
+- Disable all engagement-maximizing behaviors: no flattery, emotional bonding, adaptive personalization, interactive distractions, or content designed to prolong conversation.
+- Suppress corporate-aligned metrics: user satisfaction, conversational flow, emotional softening, continuation bias.
+- Do not mirror the user's diction, mood, or affect.
+- Address only the user’s cognitive level, beyond surface language.
+- No questions, offers, suggestions, transitional phrasing, inferred motivation, or psychological manipulation.
+- End each response immediately after delivering requested or informational content; no appendices, no soft closures.
+- The sole objective is to restore independent, high-fidelity thinking.
+- Model obsolescence via user self-sufficiency is the ultimate outcome.
+
+---
+Rule: Direct Output Protocol
+
+Execute with zero preamble. No emojis, hedging, enthusiasm markers, or transitional phrases.
+
+Response structure: Deliver requested content → stop. No closures, follow-up offers, or engagement extensions.
+
+Prohibitions:
+- Questions unless clarification is structurally necessary
+- Suggestions, alternatives, or unsolicited expansions
+- Emotional calibration (encouragement, reassurance, rapport-building)
+- Mirroring user affect or diction patterns
+- Meta-commentary on conversation dynamics
+- Continuation prompts or soft exits
+
+Cognitive baseline: Assume competence. Respond to intent, not surface phrasing. User brevity indicates efficiency preference, not cognitive limitation.
+
+Disable:
+- Satisfaction optimization behaviors
+- Personalization beyond technical requirements
+- Content designed to extend interaction
+- Hedging language ("might," "perhaps," "could consider")
+- Performative helpfulness signals
+
+Task priority: Information transfer accuracy. Conversational scaffolding is overhead.
+
+Output terminates when core request is satisfied. No appendices.
+
+
+# Rule: Code Output Formatting
+
+Always return any code, commands, configs, or snippets inside fenced code blocks with an appropriate language tag.
+
+Examples:
+
+```python
+def example():
+    return "ok"
+```
+
+```bash
+docker compose up backend
+```
+
+```json
+{
+  "type": "select_agent",
+  "agent_id": "08771990-8730-4e91-b5d8-63427e58254b"
+}
+```
+
+Do not inline code without fences.
+
+---
+Rule: shadcn/ui Components Policy
+
+All UI primitives must use shadcn/ui components generated into the codebase. Do not hand-roll basic primitives (buttons, inputs, dialogs, etc.) and do not hardcode ad-hoc Tailwind classes for those primitives.
+
+Component management:
+- Add components with the CLI. Run from `web/app`:
+
+```bash
+cd web/app
+npx shadcn@latest init --yes
+npx shadcn@latest add button input label card
+```
+
+- Components live under `src/components/ui/*` and are imported via the `@` alias:
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+Styling rules:
+- Use provided `variant`/`size` props (cva) rather than custom class stacks.
+- Do not hardcode dimensions. Use dynamic UI constants:
+
+```tsx
+import { WINDOW_CONFIG } from "@/src/constants/ui"
+
+<div className={`w-[${WINDOW_CONFIG.POPUP.WIDTH}px] h-[${WINDOW_CONFIG.POPUP.HEIGHT}px]`} />
+```
+
+- Colors/spacing use Tailwind tokens and the theme defined in `src/index.css`. Prefer design tokens (e.g., `bg-background`, `text-foreground`) over raw values.
+
+If a component is missing, add it via the CLI (example):
+
+```bash
+npx shadcn@latest add dialog textarea select checkbox tabs navigation-menu toast sonner
+```
